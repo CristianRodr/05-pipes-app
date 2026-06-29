@@ -1,0 +1,67 @@
+<section class="flex flex-col items-center justify-center gap-2 py-8">
+  <h1 class="text-3xl font-bold">Pipes no tan comunes</h1>
+  <h3 class="text-lg">Pipes incluidos en Angular.</h3>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+  <app-card title="i18nSelectPipe"
+    ><p>
+      Saludos {{ client().name }}, es un placer {{ client().gender | i18nSelect: invitationMap }} a
+      nuestro evento
+    </p>
+    <button (click)="changeClient()" class="btn btn-soft btn-secondary">
+      Cambiar cliente
+    </button></app-card
+  >
+
+  <app-card title="i18nPluralPipe"
+    ><p>Actualmente {{ clients().length | i18nPlural: clientsMap() }}</p>
+    <button
+      [disabled]="clients().length === 0"
+      (click)="deleteClient()"
+      class="btn btn-soft btn-secondary"
+    >
+      Borrar cliente
+    </button></app-card
+  >
+
+  <app-card title="SlicePipe">
+    <b>Original</b>
+    <p class="text-secondary">{{ clients().join(', ') }}</p>
+    <b class="mt-2">Slice:0:2</b>
+    <b class="text-accent">{{ clients() | slice: 0 : 2 }}</b>
+    <b class="mt-2">Slice:1:2</b>
+    <b class="text-accent">{{ clients() | slice: 1 : 2 }}</b>
+  </app-card>
+
+  <app-card title="JsonPipe">
+    <pre class="text-secondary">{{ clients() | json }}</pre>
+    <pre class="text-secondary">{{ client() | json }}</pre>
+    <p class="text-secondary">{{ clients().join(', ') | json | uppercase }}</p>
+  </app-card>
+
+  <app-card title="KeyValuePipe">
+    <!-- <pre>{{ profile | keyvalue | json }}</pre> -->
+    <ul>
+      @for (item of profile | keyvalue; track $index) {
+        <li>
+          <strong>{{ item.key | titlecase }}</strong>
+          <span class="text-primary">
+            {{ item.value }}
+          </span>
+        </li>
+      }
+    </ul>
+  </app-card>
+
+  <app-card title="AsyncPipe">
+    <p>{{ promiseValue | async }}</p>
+    @if (promiseValue | async; as value) {
+      <p class="text-primary">{{ value }}</p>
+    }
+
+    <!-- -->
+    <h3 class="text-2xl">Observable</h3>
+    <p>{{ myObservableTimer | async }}</p>
+  </app-card>
+</div>

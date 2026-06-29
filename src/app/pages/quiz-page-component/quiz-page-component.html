@@ -1,0 +1,136 @@
+<section class="min-h-screen bg-base-200 px-4 py-8">
+  <div class="mx-auto max-w-4xl">
+    <div class="mb-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-primary">Evaluación</p>
+
+          <h1 class="text-3xl font-bold text-base-content">Cuestionario Angular</h1>
+
+          <p class="mt-2 text-sm text-base-content/70">
+            Selecciona una respuesta por cada pregunta.
+          </p>
+        </div>
+
+        <div class="stats bg-base-100 shadow">
+          <div class="stat px-5 py-3">
+            <div class="stat-title text-xs">Preguntas</div>
+            <div class="stat-value text-primary text-2xl">
+              {{ preguntas.length }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <div class="mb-2 flex items-center justify-between text-sm">
+          <span class="font-medium text-base-content/70"> Progreso </span>
+
+          <span class="font-semibold text-primary">
+            {{ totalRespondidas() }} / {{ preguntas.length }}
+          </span>
+        </div>
+
+        <progress
+          class="progress progress-primary w-full"
+          [value]="totalRespondidas()"
+          [max]="preguntas.length"
+        ></progress>
+      </div>
+    </div>
+
+    <div class="space-y-5">
+      @for (pregunta of preguntas; track pregunta.id; let index = $index) {
+        <article class="card border border-base-300 bg-base-100 shadow-xl">
+          <div class="card-body">
+            <div class="mb-2 flex items-start gap-3">
+              <div class="badge badge-primary badge-lg">
+                {{ index + 1 }}
+              </div>
+
+              <div>
+                <h2 class="card-title text-lg">
+                  {{ pregunta.texto }}
+                </h2>
+
+                <p class="mt-1 text-sm text-base-content/60">Selecciona una opción: A, B, C o D.</p>
+              </div>
+            </div>
+
+            <div class="grid gap-3">
+              @for (opcion of pregunta.opciones; track opcion.valor) {
+                <label
+                  class="quiz-option"
+                  [class.quiz-option-selected]="estaSeleccionada(pregunta.id, opcion.valor)"
+                  [class.quiz-option-correct]="
+                    mostrarResultado() && opcion.valor === pregunta.respuestaCorrecta
+                  "
+                  [class.quiz-option-incorrect]="
+                    mostrarResultado() &&
+                    estaSeleccionada(pregunta.id, opcion.valor) &&
+                    opcion.valor !== pregunta.respuestaCorrecta
+                  "
+                >
+                  <input
+                    type="radio"
+                    class="radio radio-primary"
+                    [name]="'pregunta_' + pregunta.id"
+                    [value]="opcion.valor"
+                    [checked]="estaSeleccionada(pregunta.id, opcion.valor)"
+                    (change)="seleccionarRespuesta(pregunta.id, opcion.valor)"
+                  />
+
+                  <div class="flex w-full items-center justify-between gap-3">
+                    <div>
+                      <span class="font-bold text-primary"> {{ opcion.valor }}. </span>
+
+                      <span class="font-medium">
+                        {{ opcion.texto }}
+                      </span>
+                    </div>
+
+                    @if (mostrarResultado() && opcion.valor === pregunta.respuestaCorrecta) {
+                      <span class="badge badge-success"> Correcta </span>
+                    }
+
+                    @if (
+                      mostrarResultado() &&
+                      estaSeleccionada(pregunta.id, opcion.valor) &&
+                      opcion.valor !== pregunta.respuestaCorrecta
+                    ) {
+                      <span class="badge badge-error"> Tu respuesta </span>
+                    }
+                  </div>
+                </label>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (mostrarAdvertencia()) {
+      <div class="alert alert-warning mt-6 shadow">
+        <span> Debes responder todas las preguntas antes de calificar. </span>
+      </div>
+    }
+
+    @if (mostrarResultado()) {
+      <div class="alert alert-info mt-6 shadow">
+        <span>
+          Resultado: respondiste correctamente
+          <strong>{{ totalCorrectas() }}</strong>
+          de
+          <strong>{{ preguntas.length }}</strong>
+          preguntas.
+        </span>
+      </div>
+    }
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end">
+      <button type="button" class="btn btn-ghost" (click)="reiniciar()">Reiniciar</button>
+
+      <button type="button" class="btn btn-primary" (click)="calificar()">Calificar</button>
+    </div>
+  </div>
+</section>

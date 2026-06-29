@@ -1,0 +1,30 @@
+<section class="flex flex-col items-center justify-center gap-2 py-8">
+  <h1 class="text-3xl font-bold">Numbers Page</h1>
+  <h3 class="text-lg">Numbers page is a simple page with a title and a description.</h3>
+</section>
+
+<div class="stats shadow w-full">
+  <div class="stat place-items-center">
+    <div class="stat-title">Number: '1.2-2'</div>
+    <div class="stat-value">{{ totalSells() | number: '1.2-2' }}</div>
+    <div class="stat-desc">{{ totalSells() }}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Number: '1.1-2'</div>
+    <div class="stat-value">{{ totalSells() + 1234 | number: '1.1-2' }}</div>
+    <div class="stat-desc">{{ totalSells() }}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Currency</div>
+    <div class="stat-value">{{ totalSells() | currency: 'COP' : 'symbol-narrow' : '1.0-2' }}</div>
+    <div class="stat-desc">{{ totalSells() }}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Percent</div>
+    <div class="stat-value">{{ percent() | percent: '1.2-2' }}</div>
+    <div class="stat-desc">{{ percent() }}</div>
+  </div>
+</div>

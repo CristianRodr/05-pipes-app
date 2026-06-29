@@ -1,0 +1,38 @@
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  cursor: pointer;
+  border: 1px solid hsl(var(--b3));
+  border-radius: 1rem;
+  padding: 1rem;
+  background-color: hsl(var(--b1));
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.quiz-option:hover {
+  border-color: hsl(var(--p));
+  background-color: hsl(var(--b2));
+  transform: translateY(-1px);
+}
+
+.quiz-option-selected {
+  border-color: hsl(var(--p));
+  background-color: color-mix(in srgb, hsl(var(--p)) 8%, hsl(var(--b1)));
+  box-shadow: 0 0 0 2px color-mix(in srgb, hsl(var(--p)) 18%, transparent);
+}
+
+.quiz-option-correct {
+  border-color: hsl(var(--su));
+  background-color: color-mix(in srgb, hsl(var(--su)) 12%, hsl(var(--b1)));
+}
+
+.quiz-option-incorrect {
+  border-color: hsl(var(--er));
+  background-color: color-mix(in srgb, hsl(var(--er)) 12%, hsl(var(--b1)));
+}
